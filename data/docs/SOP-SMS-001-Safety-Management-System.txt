@@ -1,0 +1,52 @@
+AVIATION SAFETY MANAGEMENT SYSTEM (SMS) — STANDARD OPERATING PROCEDURE
+Document ID: SOP-SMS-001 | Version: 2.1 | Effective Date: 2024-01-15
+
+1. PURPOSE
+This SOP defines the framework for implementing and maintaining a Safety Management System
+(SMS) in compliance with ICAO Annex 19 and Doc 9859 requirements.
+
+2. SCOPE
+Applies to all operational departments including Flight Operations, Ground Handling,
+Maintenance, and Air Traffic Management.
+
+3. SMS FOUR PILLARS
+
+3.1 Safety Policy and Objectives
+- Senior management must establish a documented safety policy
+- Safety objectives must be measurable and reviewed annually
+- Accountable Executive must be designated and have full authority over safety resources
+- Safety policy must be communicated to all staff
+
+3.2 Safety Risk Management (SRM)
+- All hazards must be identified through proactive and reactive processes
+- Risk assessment must use a 5x5 likelihood/severity matrix
+- Risks rated HIGH or EXTREME require immediate mitigation action
+- Risk register must be maintained and reviewed quarterly
+
+3.3 Safety Assurance
+- Safety performance indicators (SPIs) must be tracked monthly
+- Internal safety audits must be conducted at least twice per year
+- Safety data must be analyzed for trends using statistical methods
+- Corrective action plans must be documented and tracked to closure
+
+3.4 Safety Promotion
+- All staff must receive SMS awareness training within 30 days of joining
+- Safety bulletins must be issued monthly
+- Safety committee meetings must be held quarterly
+- Lessons learned must be shared across departments
+
+4. INCIDENT REPORTING
+- All safety incidents must be reported within 24 hours using Form IR-001
+- Serious incidents must be reported to the national authority within 72 hours
+- Voluntary confidential reporting is encouraged via the CAIRS system
+- No punitive action shall be taken for good-faith safety reports
+
+5. ROLES AND RESPONSIBILITIES
+- Accountable Executive: Overall accountability for SMS
+- Safety Manager: Day-to-day SMS management and coordination
+- Department Heads: Implementation of SMS within their areas
+- All Staff: Hazard identification and incident reporting
+
+6. DOCUMENT CONTROL
+This document is reviewed annually. Changes require approval from the Safety Manager
+and Accountable Executive.

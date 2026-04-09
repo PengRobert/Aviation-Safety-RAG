@@ -1,0 +1,74 @@
+ETL PIPELINE OPERATIONS AND DATA INTEGRATION STANDARD
+Document ID: SOP-ETL-004 | Version: 2.0 | Effective Date: 2024-02-15
+
+1. PURPOSE
+To define standards for Extract, Transform, Load (ETL) pipeline operations supporting
+the GADM aviation safety data warehouse.
+
+2. PIPELINE ARCHITECTURE OVERVIEW
+The GADM data integration architecture consists of three layers:
+- Source Layer: Airline member submissions (400+ carriers globally)
+- Staging Layer: Raw data landing zone with validation
+- Presentation Layer: Cleansed, transformed data marts for analytics
+
+3. DATA INGESTION STANDARDS
+
+3.1 Supported Formats
+- XML (EDIFACT standard for flight data)
+- CSV (accident and incident narrative reports)
+- JSON (real-time API feeds from member airlines)
+- Excel (manual submissions from smaller operators)
+
+3.2 Ingestion Schedule
+- Real-time feeds: Processed within 15 minutes of receipt
+- Daily batch files: Processed by 06:00 UTC each day
+- Monthly submissions: Processed within 48 hours of receipt
+- Historical loads: Scheduled during maintenance windows
+
+3.3 File Validation Rules
+- File format must match declared schema
+- Record count must match header declaration
+- Mandatory fields must be populated
+- Date formats must conform to ISO 8601
+- ICAO airline codes must exist in reference table
+
+4. TRANSFORMATION RULES
+
+4.1 Standardization
+- All dates converted to UTC
+- All distances converted to nautical miles
+- All altitudes converted to feet
+- Airline codes mapped to ICAO 4-letter codes
+- Aircraft types mapped to ICAO aircraft type designators
+
+4.2 Data Cleansing
+- Duplicate records identified by composite key (airline + date + flight number)
+- Out-of-range values flagged for manual review
+- Free-text narratives spell-checked and standardized
+- NLP classification applied to categorize incident narratives
+
+4.3 NLP Taxonomy Classification
+Aviation incident free-text narratives are automatically classified using:
+- BERT-based transformer model trained on historical GADM data
+- ICAO occurrence category taxonomy (25 categories)
+- Confidence score threshold: 0.85 minimum for auto-classification
+- Low-confidence records routed to manual review queue
+- Model retrained quarterly on new verified data
+
+5. SLA REQUIREMENTS
+- Source to staging: 99.5% within 2 hours
+- Staging to presentation: 99% within 4 hours
+- End-to-end pipeline: 98% within 6 hours
+- Critical alerts: PagerDuty notification within 5 minutes of SLA breach
+
+6. ERROR HANDLING
+- All errors logged to central monitoring system
+- Retry logic: 3 attempts with exponential backoff
+- Failed records quarantined to error table with reason code
+- Daily error report sent to Data Stewards
+- Records in error for >48 hours escalated to Data Owner
+
+7. MONITORING AND ALERTING
+- Pipeline health dashboard available 24/7
+- Automated alerts for: job failure, SLA breach, data volume anomaly
+- Monthly pipeline performance report to Data Governance Committee

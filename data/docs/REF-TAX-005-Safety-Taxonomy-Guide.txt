@@ -1,0 +1,128 @@
+AVIATION SAFETY OCCURRENCE TAXONOMY AND CLASSIFICATION GUIDE
+Document ID: REF-TAX-005 | Version: 4.2 | Effective Date: 2024-04-01
+
+1. PURPOSE
+This reference document defines the ICAO-aligned occurrence category taxonomy used
+for classifying all aviation safety events in the GADM database.
+
+2. OCCURRENCE CATEGORY TAXONOMY
+
+CAT-01: AIRPROX / NEAR COLLISION
+Definition: Situations where two or more aircraft come dangerously close.
+Sub-categories:
+- 01A: Loss of separation en-route
+- 01B: Loss of separation on approach
+- 01C: Runway incursion with conflict
+Keywords: near miss, proximity, TCAS RA, traffic alert
+
+CAT-02: CONTROLLED FLIGHT INTO TERRAIN (CFIT)
+Definition: Aircraft under control inadvertently flies into terrain, water, or obstacle.
+Sub-categories:
+- 02A: CFIT during approach
+- 02B: CFIT during cruise
+- 02C: CFIT during go-around
+Keywords: terrain, GPWS, TAWS, ground proximity warning
+
+CAT-03: FIRE OR SMOKE
+Definition: Occurrence of fire or smoke in any part of the aircraft.
+Sub-categories:
+- 03A: Engine fire
+- 03B: Cabin smoke
+- 03C: Cargo fire
+- 03D: Electrical fire
+Keywords: fire, smoke, fumes, burning smell, extinguisher
+
+CAT-04: LOSS OF CONTROL — IN FLIGHT
+Definition: Departure from controlled flight not related to terrain.
+Sub-categories:
+- 04A: Upset recovery
+- 04B: Stall
+- 04C: Structural failure
+Keywords: upset, stall, spiral dive, loss of control, LOC-I
+
+CAT-05: RUNWAY EXCURSION
+Definition: Aircraft veers off or overruns the runway surface.
+Sub-categories:
+- 05A: Overrun on landing
+- 05B: Overrun on takeoff
+- 05C: Veer-off
+Keywords: excursion, overrun, departed runway, wet runway, brake failure
+
+CAT-06: TURBULENCE
+Definition: Injury or damage caused by turbulence encounter.
+Sub-categories:
+- 06A: Clear air turbulence (CAT)
+- 06B: Convective turbulence
+- 06C: Wake turbulence
+Keywords: turbulence, CAT, wake, chop, severe turbulence, injury
+
+CAT-07: BIRD STRIKE
+Definition: Collision between aircraft and bird(s).
+Sub-categories:
+- 07A: Engine ingestion
+- 07B: Windshield strike
+- 07C: Airframe strike
+Keywords: bird strike, bird ingestion, wildlife, FOD
+
+CAT-08: TECHNICAL — ENGINE
+Definition: Malfunction or failure of aircraft engine systems.
+Sub-categories:
+- 08A: Engine shutdown in flight
+- 08B: Engine surging or stall
+- 08C: Oil system failure
+Keywords: engine failure, shutdown, IFSD, surge, flameout
+
+CAT-09: TECHNICAL — SYSTEMS
+Definition: Malfunction of aircraft systems other than engines.
+Sub-categories:
+- 09A: Hydraulic failure
+- 09B: Electrical failure
+- 09C: Avionics failure
+- 09D: Landing gear malfunction
+Keywords: hydraulic, electrical, avionics, gear, system failure
+
+CAT-10: MEDICAL — CREW
+Definition: Medical incapacitation of flight crew member.
+Sub-categories:
+- 10A: Pilot incapacitation
+- 10B: Cabin crew incapacitation
+Keywords: incapacitation, medical, unconscious, pilot illness
+
+3. CLASSIFICATION RULES
+
+3.1 Primary Category
+Each occurrence is assigned one primary category reflecting the main safety issue.
+
+3.2 Contributing Factors
+Up to 5 contributing factor codes may be assigned:
+- CF-HF: Human Factors
+- CF-WT: Weather
+- CF-ME: Mechanical/Technical
+- CF-ATC: Air Traffic Control
+- CF-OPS: Operational
+
+3.3 Phase of Flight Codes
+- POF-01: Standing
+- POF-02: Pushback/Towing
+- POF-03: Taxi
+- POF-04: Takeoff
+- POF-05: Initial Climb
+- POF-06: Cruise
+- POF-07: Descent
+- POF-08: Approach
+- POF-09: Landing
+- POF-10: Go-Around
+
+4. NLP CLASSIFICATION GUIDANCE
+When using automated NLP classification, the following guidelines apply:
+- Confidence score >= 0.90: Auto-assign category
+- Confidence score 0.75-0.89: Flag for human review
+- Confidence score < 0.75: Manual classification required
+- Conflicting signals: Escalate to senior data steward
+- New event types not fitting taxonomy: Create new category request
+
+5. QUALITY CONTROL
+- 10% of auto-classified records audited monthly
+- Classification accuracy target: 95%
+- Disagreements resolved by Safety Taxonomy Working Group
+- Taxonomy updated annually based on emerging event types

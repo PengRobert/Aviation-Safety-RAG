@@ -1,0 +1,74 @@
+AVIATION INCIDENT CLASSIFICATION AND REPORTING PROCEDURE
+Document ID: SOP-INC-002 | Version: 3.0 | Effective Date: 2024-03-01
+
+1. PURPOSE
+To define the classification system for aviation safety incidents and establish
+mandatory reporting timelines in accordance with ICAO Annex 13.
+
+2. INCIDENT CLASSIFICATION TAXONOMY
+
+2.1 Accident
+Definition: An occurrence associated with the operation of an aircraft resulting in
+fatal or serious injury, or substantial damage to the aircraft.
+- Reporting: Immediate notification to national authority required
+- Investigation: Full independent investigation mandatory
+- ICAO Notification: Within 24 hours
+
+2.2 Serious Incident
+Definition: An incident involving circumstances indicating high probability of an
+accident. Examples include:
+- Near collision requiring an avoidance maneuver
+- Controlled flight into terrain (CFIT) narrowly avoided
+- Rejected takeoff on a closed runway
+- Loss of separation below minima
+- Reporting: Within 72 hours to national authority
+
+2.3 Incident
+Definition: An occurrence other than an accident, associated with the operation of
+an aircraft, which affects or could affect safety.
+- Reporting: Within 7 days via standard reporting form
+- Examples: Bird strike, minor system malfunction, passenger medical event
+
+2.4 Hazard
+Definition: A condition or object with potential to cause injury, illness, death,
+damage to equipment, or disruption to operations.
+- Reporting: Any time via voluntary reporting system
+- No timeline requirement but encouraged immediately
+
+3. SEVERITY RATING MATRIX
+
+Severity Levels:
+- 5 (Catastrophic): Multiple fatalities or hull loss
+- 4 (Critical): Single fatality or serious injury
+- 3 (Marginal): Minor injury or significant damage
+- 2 (Negligible): No injury, minor damage
+- 1 (Trace): No impact, near miss only
+
+Likelihood Levels:
+- 5 (Frequent): Expected to occur many times
+- 4 (Occasional): Expected to occur sometimes
+- 3 (Remote): Unlikely but possible
+- 2 (Improbable): Very unlikely
+- 1 (Extremely Improbable): Almost inconceivable
+
+Risk Rating = Severity x Likelihood
+- 15-25: EXTREME — Unacceptable, immediate action
+- 8-14: HIGH — Senior management action required
+- 4-7: MEDIUM — Management responsibility
+- 1-3: LOW — Manage by routine procedures
+
+4. NARRATIVE REPORTING REQUIREMENTS
+All incident reports must include:
+- Date, time, and location of occurrence
+- Aircraft type and registration
+- Phase of flight (taxi, takeoff, cruise, approach, landing)
+- Factual description of what occurred
+- Immediate actions taken
+- Potential contributing factors
+- Recommended corrective actions
+
+5. DATA MANAGEMENT
+- All incident data is stored in the GADM central database
+- Data is classified by ICAO occurrence category
+- Trend analysis is performed monthly
+- Anonymized data is shared with the industry safety network
