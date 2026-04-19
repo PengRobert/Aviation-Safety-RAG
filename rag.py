@@ -9,7 +9,6 @@ from langchain_community.vectorstores import Chroma
 from langchain_community.embeddings import SentenceTransformerEmbeddings
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
-from langchain_core.runnables import RunnablePassthrough
 from transformers import pipeline
 
 load_dotenv()
@@ -71,7 +70,6 @@ def classify_narrative(narrative: str) -> list:
         candidate_labels=ICAO_CATEGORIES,
         multi_label=False
     )
-    # Return sorted results
     combined = sorted(
         zip(result["labels"], result["scores"]),
         key=lambda x: x[1],
@@ -83,6 +81,13 @@ def classify_narrative(narrative: str) -> list:
 # ── RAG chain ─────────────────────────────────────────────────
 
 def build_rag_chain():
+    # Fix #3: Guard against missing vectorstore
+    if not os.path.exists(VECTOR_DIR):
+        raise FileNotFoundError(
+            f"Vector store not found at '{VECTOR_DIR}'. "
+            "Run ingest.py first to build the knowledge base."
+        )
+
     embeddings  = SentenceTransformerEmbeddings(model_name=EMBED_MODEL)
     vectorstore = Chroma(
         persist_directory=VECTOR_DIR,
@@ -92,8 +97,9 @@ def build_rag_chain():
         search_type="similarity",
         search_kwargs={"k": 4}
     )
+    # Fix #2: Corrected model name
     llm = ChatAnthropic(
-        model="claude-sonnet-4-20250514",
+        model="claude-sonnet-4-6",
         anthropic_api_key=os.getenv("ANTHROPIC_API_KEY"),
         max_tokens=1024,
         temperature=0.1
@@ -102,23 +108,19 @@ def build_rag_chain():
         template=PROMPT_TEMPLATE,
         input_variables=["context", "question"]
     )
-
-    def format_docs(docs):
-        return "\n\n".join(doc.page_content for doc in docs)
-
-    chain = (
-        {"context": retriever | format_docs, "question": RunnablePassthrough()}
-        | prompt
-        | llm
-        | StrOutputParser()
-    )
-    return chain, retriever
+    # Fix #1: Return prompt_chain + retriever separately so ask() runs
+    # the retriever only once and reuses the same docs for both the
+    # answer and the returned sources.
+    prompt_chain = prompt | llm | StrOutputParser()
+    return prompt_chain, retriever
 
 
 def ask(chain_tuple, question: str):
-    chain, retriever = chain_tuple
-    answer  = chain.invoke(question)
+    # Fix #1: Single retriever call — sources are the same docs used in the answer
+    prompt_chain, retriever = chain_tuple
     sources = retriever.invoke(question)
+    context = "\n\n".join(doc.page_content for doc in sources)
+    answer  = prompt_chain.invoke({"context": context, "question": question})
     return answer, sources
 
 
